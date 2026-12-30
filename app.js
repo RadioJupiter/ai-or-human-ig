@@ -6,6 +6,7 @@
   var q = document.getElementById("q");
   var kind = document.getElementById("kind");
   var origin = document.getElementById("origin");
+  var niche = document.getElementById("niche");
   var reset = document.getElementById("reset");
   var count = document.getElementById("count");
   var empty = document.getElementById("empty");
@@ -21,6 +22,7 @@
   }
   fillSelect(kind, "kind");
   fillSelect(origin, "origin");
+  fillSelect(niche, "niche");
 
   function cell(label, content) {
     var td = document.createElement("td");
@@ -42,8 +44,9 @@
     var rows = data.filter(function (d) {
       if (kind.value && d.kind !== kind.value) return false;
       if (origin.value && d.origin !== origin.value) return false;
+      if (niche.value && d.niche !== niche.value) return false;
       if (!term) return true;
-      var hay = [d.name, d.handle, "@" + d.handle, d.kind, d.origin, d.creator, d.disclosure].join(" ").toLowerCase();
+      var hay = [d.name, d.handle, "@" + d.handle, d.kind, d.niche, d.origin, d.creator, d.disclosure].join(" ").toLowerCase();
       return term.split(/\s+/).every(function (t) { return hay.indexOf(t) !== -1; });
     });
 
@@ -56,9 +59,11 @@
       tr.appendChild(cell("Instagram", link("https://www.instagram.com/" + encodeURIComponent(d.handle) + "/", "@" + d.handle, "handle")));
       var tag = document.createElement("span");
       tag.className = "tag"; tag.textContent = d.kind;
+      tag.classList.add(d.kind === "Human (confirmed)" ? "tag-human" : "tag-ai");
       tr.appendChild(cell("Type", tag));
       tr.appendChild(cell("Country", d.origin));
-      tr.appendChild(cell("Made by", d.creator));
+      tr.appendChild(cell("Niche", d.niche || ""));
+      tr.appendChild(cell("Made by / known for", d.creator));
       tr.appendChild(cell("Confirmed", d.disclosure));
       var ul = document.createElement("ul");
       d.sources.forEach(function (s) {
@@ -70,16 +75,17 @@
       tbody.appendChild(tr);
     });
 
-    count.textContent = rows.length + " of " + data.length + " confirmed AI or virtual accounts shown";
+    var humans = rows.filter(function (d) { return d.kind === "Human (confirmed)"; }).length;
+    count.textContent = rows.length + " of " + data.length + " accounts shown (" + (rows.length - humans) + " AI or virtual, " + humans + " confirmed human)";
     empty.hidden = rows.length !== 0;
   }
 
-  [q, kind, origin].forEach(function (el) {
+  [q, kind, niche, origin].forEach(function (el) {
     el.addEventListener("input", render);
     el.addEventListener("change", render);
   });
   reset.addEventListener("click", function () {
-    q.value = ""; kind.value = ""; origin.value = "";
+    q.value = ""; kind.value = ""; niche.value = ""; origin.value = "";
     render(); q.focus();
   });
   render();

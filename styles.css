@@ -17,7 +17,7 @@ body {
   background: var(--bg);
   line-height: 1.55;
 }
-.wrap { width: min(1100px, 100% - 2rem); margin-inline: auto; }
+.wrap { width: min(1320px, 100% - 2rem); margin-inline: auto; }
 .skip { position: absolute; left: -999px; top: 0; background: var(--accent); color: #fff; padding: .5rem 1rem; }
 .skip:focus { left: 0; z-index: 10; }
 a { color: var(--accent); }
@@ -32,7 +32,7 @@ h3 { margin: 0 0 .4rem; font-size: 1.05rem; }
 .toc a { background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: .35rem .85rem; text-decoration: none; font-size: .95rem; }
 section { padding: 2.25rem 0; border-bottom: 1px solid var(--line); }
 section p { max-width: 75ch; }
-.controls { display: grid; grid-template-columns: 2fr 1fr 1fr auto; gap: .75rem; align-items: end; margin: 1.25rem 0 .5rem; }
+.controls { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr auto; gap: .75rem; align-items: end; margin: 1.25rem 0 .5rem; }
 .field { display: flex; flex-direction: column; gap: .25rem; }
 .field label { font-size: .85rem; font-weight: 600; color: var(--muted); }
 input, select { font: inherit; padding: .55rem .7rem; border: 1px solid #c9c7bd; border-radius: 10px; background: #fff; width: 100%; }
@@ -44,8 +44,10 @@ table { width: 100%; border-collapse: collapse; font-size: .95rem; }
 th, td { text-align: left; vertical-align: top; padding: .7rem .8rem; border-bottom: 1px solid var(--line); }
 th { background: #f1f0ea; font-size: .85rem; text-transform: uppercase; letter-spacing: .03em; color: var(--muted); }
 tbody tr:last-child td { border-bottom: 0; }
-td ul { margin: 0; padding-left: 1.1rem; }
+td ul { margin: 0; padding-left: 1.1rem; min-width: 7rem; }
+td ul { overflow-wrap: anywhere; }
 .tag { display: inline-block; background: var(--accent-soft); color: #352bb0; border-radius: 999px; padding: .1rem .55rem; font-size: .82rem; white-space: nowrap; }
+.tag-human { background: #e3f4e8; color: #1d6b36; }
 .handle { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; white-space: nowrap; }
 .empty { padding: 1rem; background: var(--card); border: 1px dashed #c9c7bd; border-radius: var(--radius); }
 .fine { color: var(--muted); font-size: .9rem; }
